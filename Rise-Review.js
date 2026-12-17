@@ -1,6 +1,6 @@
-// Rise Review Sheet • Edge DevTools snippet 3.4 • matching arrows, sorting and playback speed
-// On the course tab, select scormcontent/index.html in the Console context
-// picker (usually "top"). Run this whole file there. Run again to refresh.
+// Rise Review Sheet • browser console script 3.4 • matching arrows, sorting and playback speed
+// In the course tab, target the /scormcontent/index.html lesson frame
+// in developer tools. Run this whole file in its console. Rerun to refresh.
 // The panel lives in the lesson. Close it with ×. No LMS actions are issued.
 (() => {
   "use strict";
@@ -9,7 +9,7 @@
   const isModule = host => /^custom-module-\d+\.ws01-securityeducation\.com$/i.test(host);
   const STORAGE_KEY = "rise-review-bridge-v2-records";
   const PANEL_ID = "rise-review-local-panel";
-  const hint = 'In the Edge Console, change the context from "top" to the frame whose URL contains /scormcontent/index.html#/lessons/, then run this snippet again.';
+  const hint = 'In your browser’s developer tools, select the lesson frame with /scormcontent/index.html in its URL, then run the script again in that frame’s console.';
 
   // The shell is cross-origin. A DevTools snippet cannot inject itself into it
   // or its children via @match. A same-origin player can reach the lesson.

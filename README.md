@@ -1,16 +1,30 @@
 # Rise Review
 
-Rise Review is a standalone JavaScript overlay for compatible Articulate Rise lessons on SecurityEducation.com. It shows suggested answers, draws connections between matching cards, and lets you save pages for review. You run it in Microsoft Edge DevTools. No extension, build step, or API key is required.
+[**Open Rise-Review.js**](./Rise-Review.js) · [View raw script](https://raw.githubusercontent.com/shalakolee/securityeducation-com-answers/main/Rise-Review.js)
 
-## Quick start
+Rise Review is a standalone JavaScript overlay for compatible Articulate Rise lessons on SecurityEducation.com. It highlights suggested answers, draws connections between matching cards and lets you save pages for review. Run it from your browser’s developer console. No extension, build step or API key is required.
 
-1. Open [Rise-Review-Edge.js](./Rise-Review-Edge.js) and select **Raw**. Review the code and copy the entire file, including the final `})();`.
-2. In a separate tab, open your course and wait until the actual lesson is visible.
-3. In the **course tab**, open the [Edge DevTools Console](https://learn.microsoft.com/en-us/microsoft-edge/devtools/shortcuts/) with **Ctrl+Shift+J** on Windows or **Command+Option+J** on macOS.
-4. In the Console toolbar, open the **JavaScript context** dropdown, usually labeled **top**. Select the frame whose URL contains `/scormcontent/index.html`. If you see several frames on the same host, pick the one with `#/lessons/` in its URL.
-5. Paste the complete script into the Console and press **Enter**. Look for **Rise Review** in the lower-left corner of the lesson. The **Guide** count appears when the course data loads.
+## Open the page console
 
-**Confirm the frame** by entering `location.pathname` in the Console. For the lesson itself, the result should end with `/scormcontent/index.html`. The script can also find the lesson from a same-origin module frame. The outer training portal usually runs on a different origin and cannot read the lesson directly.
+Use the developer tools for the course tab. The shortcuts below open the page console in modern desktop browsers.
+
+| Browser | Windows or Linux | macOS |
+| --- | --- | --- |
+| [Chrome](https://developer.chrome.com/docs/devtools/shortcuts) or [Edge](https://learn.microsoft.com/en-us/microsoft-edge/devtools/shortcuts/) | Ctrl + Shift + J | Command + Option + J |
+| [Firefox Web Console](https://source.firefox.dev/docs/devtools-user/keyboard_shortcuts/index.html) | Ctrl + Shift + K | Command + Option + K |
+| [Safari Web Inspector](https://webkit.org/web-inspector/enabling-web-inspector/) | — | Command + Option + I, then select **Console** |
+
+In Safari, first enable **Safari → Settings → Advanced → Show features for web developers**. In other desktop browsers, look for **Developer Tools → Console**. Browser settings, player versions and frame access can affect which features work.
+
+## Run Rise Review
+
+1. Open [Rise-Review.js](./Rise-Review.js), review the code and copy the complete [raw script](https://raw.githubusercontent.com/shalakolee/securityeducation-com-answers/main/Rise-Review.js).
+2. Open your course, wait for the lesson to appear and open the page console using the table above.
+3. **Target the lesson frame** in the developer tools’ frame or JavaScript context selector. Look for a URL containing `/scormcontent/index.html`. If several match, choose the one containing `#/lessons/`. In Chrome and Edge, the selector usually says **top**. In Firefox, use the [iframe picker](https://source.firefox.dev/docs/devtools-user/working_with_iframes/index.html).
+4. Enter `location.pathname` to confirm the selected frame. The lesson path should end in `/scormcontent/index.html`.
+5. Paste the whole script into the console and press **Enter**. Look for **Rise Review** in the lower-left corner of the lesson. The **Guide** count appears when the course data loads.
+
+The script can also find the lesson from a same-origin module frame. The outer training portal usually runs on a different origin, which prevents it from reading the lesson directly.
 
 Run the script again after a full reload or when a new module replaces the lesson frame. Running it twice replaces the existing panel and keeps your saved pages.
 
